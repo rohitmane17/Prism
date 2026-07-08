@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "prism"
+version = "1.0.0"
+description = "PRISM - AI Scam Detection System"
+requires-python = ">=3.8"
+
+[tool.pyright]
+# Suppress diagnostics in the accelerate package's optional imports
+# (torch_xla, deepspeed, torch_npu, msamp are Linux-only hardware deps)
+ignore = ["**/site-packages/accelerate/**"]

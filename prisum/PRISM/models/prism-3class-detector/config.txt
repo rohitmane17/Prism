@@ -1,0 +1,4 @@
+architecture: efficientnet_b0
+num_classes: 3
+input_size: 224
+best_acc: 97.26666666666667

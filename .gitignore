@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Large model files (prism-scam-detector exceeds GitHub's 100MB limit)
+**/models/prism-scam-detector/
+**/models/prism-scam-detector/checkpoint-514/
+
+# Model checkpoints and training artifacts
+**/checkpoint-*/
+**/runs/
+
+# Logs
+*.log
+server.log
+
+# VS Code settings
+.vscode/settings.json
+
+# Database files (local development)
+*.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+*.swp
+*.swo

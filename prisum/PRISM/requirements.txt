@@ -1,0 +1,35 @@
+# Core Dependencies
+flask
+transformers
+torch
+datasets
+scikit-learn
+pandas
+numpy
+
+# Language Detection
+langdetect
+deep_translator
+
+# Utilities
+tqdm
+accelerate
+
+# OCR for Screenshot Analysis
+Pillow
+pytesseract
+
+# URL Scanning
+requests
+python-whois
+
+# Deepfake Detection
+opencv-python-headless
+torchvision
+facenet-pytorch
+
+# C2PA Provenance
+c2pa-python
+
+# Vertex AI (SynthID)
+google-cloud-aiplatform
