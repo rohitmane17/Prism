@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # 🛡️ PRISM: Privacy-First Multilingual Scam Detection System
 
 PRISM is a state-of-the-art cybersecurity and scam detection platform designed to protect users from modern digital threats in real-time. Built with a privacy-first architecture, it processes text, screenshots, URLs, and media entirely in-memory.
@@ -57,3 +58,6 @@ PRISM is engineered from the ground up for **absolute privacy**:
 ## 🤝 Contributing
 
 Contributions to improve detection accuracy, language coverage, and features are welcome! Please run `python verify_setup.py` to ensure your local environment is fully configured before submitting a pull request.
+=======
+# Prism
+>>>>>>> ae5efbbeb56ade915de324eec41cd92a33bc9e78
