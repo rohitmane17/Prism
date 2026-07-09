@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+
+# Databases
+*.db
+
+# User uploads
+data/user_feedback/
+
+# Large ML model files
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Hugging Face checkpoints
+checkpoint-*/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
