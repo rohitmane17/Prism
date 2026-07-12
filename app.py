@@ -18,6 +18,8 @@ from src.c2pa_scanner import scan_c2pa_bytes, get_prism_verdict_bytes
 from src.database import add_scam_report, add_url_report, get_statistics, get_recent_reports, \
     get_language_distribution, get_risk_level_distribution, get_trending_patterns, get_daily_distribution
 
+from src.video_detection.routes import video_bp
+
 try:
     from src.deepfake_scanner import get_deepfake_scanner
 except ImportError:
@@ -26,6 +28,21 @@ except ImportError:
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # No caching during dev
+
+# ── Video detection configuration ───────────────────────────────────────────────
+app.config['VIDEO_UPLOAD_FOLDER'] = 'uploads/videos'
+app.config['VIDEO_PROCESSED_FOLDER'] = 'processed/videos'
+app.config['VIDEO_FRAME_FOLDER'] = 'temp/frames'
+app.config['VIDEO_FACE_FOLDER'] = 'temp/faces'
+app.config['MAX_VIDEO_SIZE'] = 500  # MB
+app.config['SUPPORTED_VIDEO_FORMATS'] = ['.mp4', '.avi', '.mov', '.webm', '.mkv', '.flv', '.wmv', '.m4v']
+app.config['FRAME_EXTRACTION_INTERVAL'] = 15  # Number of frames to sample
+app.config['TEMP_CLEANUP_ENABLED'] = True
+
+# Ensure video directories exist on startup
+for _dir in [app.config['VIDEO_UPLOAD_FOLDER'], app.config['VIDEO_PROCESSED_FOLDER'],
+             app.config['VIDEO_FRAME_FOLDER'], app.config['VIDEO_FACE_FOLDER']]:
+    os.makedirs(_dir, exist_ok=True)
 
 @app.after_request
 def add_header(response):
@@ -620,9 +637,14 @@ def health():
             'text_analysis': True,
             'image_ocr': True,
             'url_scanning': True,
-            'dashboard': True
+            'dashboard': True,
+            'video_detection': True
         }
     })
+
+
+# ── Register Blueprints ───────────────────────────────────────────────────────
+app.register_blueprint(video_bp)
 
 
 if __name__ == '__main__':
@@ -634,9 +656,11 @@ if __name__ == '__main__':
     print("   [OCR] Screenshot OCR Analysis")
     print("   [URL] URL Deep Scanning")
     print("   [DATA] Real-Time Dashboard")
+    print("   [VIDEO] Video Deepfake Detection (scaffolding)")
     print("\n Starting server...")
     print(" Main App: http://localhost:5000")
     print(" Dashboard: http://localhost:5000/dashboard")
+    print(" Video APIs: http://localhost:5000/video")
     print("\n Press Ctrl+C to stop the server\n")
     
     app.run(debug=True, use_reloader=False, host='0.0.0.0', port=5000)

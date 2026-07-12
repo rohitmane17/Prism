@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
 # 🛡️ PRISM: Privacy-First Multilingual Scam Detection System
 
 PRISM is a state-of-the-art cybersecurity and scam detection platform designed to protect users from modern digital threats in real-time. Built with a privacy-first architecture, it processes text, screenshots, URLs, and media entirely in-memory.
@@ -12,6 +10,7 @@ PRISM is a state-of-the-art cybersecurity and scam detection platform designed t
 - **🎭 Deepfake & AI Image Detector**: Scans images and videos for facial manipulation or generic synthetic AI-generated content (utilizing a combination of a custom-trained EfficientNet-B0 and HuggingFace models).
 - **📊 Interactive Real-time Dashboard**: Track scam demographics, trending threat vectors, risk level distributions, and live global cyber threat levels pulled from the SANS Internet Storm Center.
 - **🧠 Continuous Active Learning**: Refines and customizes the deepfake detector on user-provided feedback data.
+- **🎬 Video Deepfake Detection (scaffolding)**: Architecture ready for frame-by-frame video analysis reusing the existing image detection pipeline.
 
 ---
 
@@ -29,19 +28,35 @@ PRISM is a state-of-the-art cybersecurity and scam detection platform designed t
 ```text
 PRISM/
 ├── app.py                      # Main Flask application server
+├── AGENT_CONTEXT.md            # AI session memory & project context
 ├── verify_setup.py             # System diagnostics & setup verification
 ├── requirements.txt            # System dependencies
 ├── start_PRISM.bat             # Quick launch script (Windows)
 ├── src/                        # Core backend source modules
+│   ├── __init__.py             # Package imports
 │   ├── database.py             # SQLite report & URL scanning database
 │   ├── deepfake_scanner.py     # AI & Deepfake media analyzer
 │   ├── inference.py            # Multilingual NLP text scanner
 │   ├── ocr_scanner.py          # Screenshot Tesseract OCR processor
 │   ├── url_scanner.py          # Domain age, WHOIS, & safety checker
-│   └── utils.py                # Helper utilities and feature extractors
+│   ├── c2pa_scanner.py         # C2PA provenance metadata scanner
+│   ├── utils.py                # Helper utilities and feature extractors
+│   └── video_detection/        # Video deepfake detection scaffold
+│       ├── __init__.py
+│       ├── routes.py
+│       ├── service.py
+│       ├── frame_extractor.py
+│       ├── face_cropper.py
+│       ├── temporal_analysis.py
+│       └── utils.py
 ├── static/                     # CSS stylesheets, frontend JS & assets
 ├── templates/                  # Flask Jinja2 HTML templates
-└── models/                     # Trained ML model weights and configs
+├── models/                     # Trained ML model weights and configs
+├── uploads/videos/             # Uploaded video files
+├── processed/videos/           # Processed video outputs
+└── temp/
+    ├── frames/                 # Extracted video frames
+    └── faces/                  # Cropped face images
 ```
 
 ---
@@ -58,6 +73,9 @@ PRISM is engineered from the ground up for **absolute privacy**:
 ## 🤝 Contributing
 
 Contributions to improve detection accuracy, language coverage, and features are welcome! Please run `python verify_setup.py` to ensure your local environment is fully configured before submitting a pull request.
-=======
-# Prism
->>>>>>> ae5efbbeb56ade915de324eec41cd92a33bc9e78
+
+---
+
+## 🧠 AI Session Context
+
+See `AGENT_CONTEXT.md` for the full project memory — architectural decisions, session history, next steps, and key patterns. Read this file at the start of every AI-assisted session for continuity.
